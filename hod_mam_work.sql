@@ -75,3 +75,82 @@ INSERT INTO users (
 )
 VALUES
 ('FAC1052C07', 'faculty123', 'Faculty');
+
+
+CREATE TABLE subjects (
+    subject_code VARCHAR(20) PRIMARY KEY,
+    course_code VARCHAR(4) NOT NULL,
+
+    semester_number INT NOT NULL,
+    subject_name VARCHAR(100) NOT NULL,
+
+    L INT DEFAULT 0,
+    T INT DEFAULT 0,
+    P INT DEFAULT 0,
+
+    min_pass_percentage DECIMAL(5,2) DEFAULT 35.00,
+    max_percentage DECIMAL(5,2) DEFAULT 100.00,
+
+    periods INT DEFAULT 0,
+    credits INT DEFAULT 0,
+
+    regulation VARCHAR(20) NOT NULL,
+
+    subject_type ENUM(
+        'Theory',
+        'Practicum',
+        'Practical/Lab',
+        'Elective',
+        'Project/Internship',
+        'Advanced Skill Certification',
+        'Integrated Learning Experience',
+        'Project / Internship'
+    ),
+
+    end_exam ENUM('Theory','Practical','Project','NA') DEFAULT 'Theory',
+
+    elective_type ENUM(
+        'None',
+        'Elective 1',
+        'Elective 2',
+        'Elective 3 (Pathway)',
+        'Elective 4 (Specialisation)'
+    ) DEFAULT 'None',
+
+    FOREIGN KEY (course_code) REFERENCES courses(course_code)
+);
+
+CREATE TABLE faculty (
+    faculty_id VARCHAR(20) PRIMARY KEY,
+
+    first_name VARCHAR(20) NOT NULL,
+    last_name VARCHAR(20) NOT NULL,
+
+    email VARCHAR(50) UNIQUE,
+    phone VARCHAR(15),
+
+    course_code VARCHAR(4),
+    designation VARCHAR(50),
+
+    qualification VARCHAR(30),
+    specialization VARCHAR(30),
+    date_of_joining DATE,
+
+    pan_id CHAR(10) UNIQUE,
+    aadhar_id CHAR(12) UNIQUE,
+    relieving_date DATE,
+
+    resume_pdf VARCHAR(255),
+    sslc_hsc_certificate VARCHAR(255),
+    higher_degree_proof VARCHAR(255),
+
+    profile_photo VARCHAR(255),
+
+    status ENUM('active', 'inactive') DEFAULT 'active',
+    last_login DATETIME,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (course_code) REFERENCES courses(course_code)
+);
