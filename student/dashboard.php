@@ -109,60 +109,55 @@ body{
         <h3>Student Dashboard</h3>
         <p>ID: <?= htmlspecialchars($_SESSION['user_id']) ?></p>
 
-        <a href="my_subjects.php" target="contentFrame">
-            <i class="fa-solid fa-book"></i>
-            My Subjects
-        </a>
+<a href="my_subjects.php" target="contentFrame">
+    <i class="fa-solid fa-book"></i>
+    My Subjects
+</a>
 
-        <a href="view_timetable.php" target="contentFrame">
-            <i class="fa-solid fa-calendar-days"></i>
-            My Timetable
-        </a>
+<a href="view_timetable.php" target="contentFrame">
+    <i class="fa-solid fa-clock"></i>
+    My Timetable
+</a>
 
-        <a href="../attendance/student_attendance_view.php" target="contentFrame">
-            <i class="fa-solid fa-clipboard-check"></i>
-            Attendance Report
-        </a>
+<a href="../attendance/student_attendance_view.php" target="contentFrame">
+    <i class="fa-solid fa-user-check"></i>
+    Attendance Report
+</a>
 
-        <a href="student_gpa_cgpa.php" target="contentFrame">
-            <i class="fa-solid fa-chart-line"></i>
-            GPA / CGPA
-        </a>
-        
-        <a href="student_curricular_request.php" target="contentFrame">
-            <i class="fa-solid fa-paper-plane"></i>
-            Curricular Activity Request
-        </a>
+<a href="student_gpa_cgpa.php" target="contentFrame">
+    <i class="fa-solid fa-chart-line"></i>
+    GPA / CGPA
+</a>
 
-        <a href="student_curricular_events.php" target="contentFrame">
-            <i class="fa-solid fa-paper-plane"></i>
-            Curricular Activity Request
-        </a>
+<a href="../internal_marks/student_view_internal_marks.php" target="contentFrame">
+    <i class="fa-solid fa-square-poll-vertical"></i>
+    Internal Marks
+</a>
 
-        <a href="../student_centric/student_activity.php" target="contentFrame">
-                    <i class="fa-solid fa-lightbulb"></i>
-                    Student Centric Learning Activities
-                </a>
-        
+<a href="student_curricular_request.php" target="contentFrame">
+    <i class="fa-solid fa-paper-plane"></i>
+    Curricular Request Activity
+</a>
 
-        
-                <a href="../event/student_view_events.php" target="contentFrame">
-                    <i class="fa-solid fa-calendar-days"></i>
-                    View College Events
-                </a>
-        
-            
-        
-                <a href="../new_survey/student_survey.php" target="contentFrame">
-                    <i class="fa-solid fa-clipboard-check"></i>
-                    Survey Forms
-                </a>
-        
+<a href="../student_centric/student_activity.php" target="contentFrame">
+    <i class="fa-solid fa-lightbulb"></i>
+    Centric Learning Activities
+</a>
 
-        <a href="../logout.php" class="logout">
-            <i class="fa-solid fa-right-from-bracket"></i>
-            Logout
-        </a>
+<a href="../event/student_view_events.php" target="contentFrame">
+    <i class="fa-solid fa-calendar-check"></i>
+    College Events
+</a>
+
+<a href="../new_survey/student_survey.php" target="contentFrame">
+    <i class="fa-solid fa-file-lines"></i>
+    Survey Forms
+</a>
+
+<a href="../logout.php" class="logout">
+    <i class="fa-solid fa-right-from-bracket"></i>
+    Logout
+</a>
     </div>
 
     <!-- RIGHT SIDE CONTENT -->

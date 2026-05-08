@@ -402,11 +402,6 @@ if (isset($_POST['upload'])) {
 <body>
     <div class="container">
 
-        <div class="welcome">
-            <h2>Welcome, <?= htmlspecialchars($student_name) ?>!</h2>
-            <p>Student ID: <?= htmlspecialchars($student_id) ?></p>
-        </div>
-
         <div class="box">
             <h3>Available Events</h3>
 

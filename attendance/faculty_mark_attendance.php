@@ -11,89 +11,178 @@ if ($_SESSION['user_type'] !== 'Faculty') {
 
 $faculty_id = $_SESSION['user_id'];
 $msg = "";
-$msgType = "success";
 
-/* ================= SAVE FINAL ================= */
-if (isset($_POST['final_submit'])) {
 
-    $course  = $_POST['course_code'];
-    $sem     = $_POST['semester_number'];
-    $year    = $_POST['academic_year'];
-    $date    = $_POST['class_date'];
-    $period  = $_POST['period_number'];
-    $batch   = $_POST['batch'];
-    $prev    = $period - 1;
+/* =====================================================
+FUNCTION TO UPDATE STUDENT ACADEMIC STATUS
+===================================================== */
 
-    if ($prev > 0) {
-        $chk = mysqli_fetch_assoc(mysqli_query($conn, "
-            SELECT COUNT(*) cnt
-            FROM attendance
-            WHERE course_code='$course'
-            AND academic_year='$year'
-            AND semester_number='$sem'
-            AND class_date='$date'
-            AND period_number='$prev'
-            AND is_locked=1
-        "));
-        if ($chk['cnt'] == 0) {
-            die("<p style='color:red;'>Finish Period $prev first</p>");
-        }
-    }
+function updateAcademicStatus($conn,$sid,$course,$year,$sem){
 
-    foreach ($_POST['status'] as $sid => $status) {
-        mysqli_query($conn, "
-            INSERT INTO attendance
-            (student_id,course_code,academic_year,semester_number,class_date,
-             period_number,batch,subject_code,attendance_status,marked_by,status_stage,is_locked)
-            VALUES
-            ('$sid','$course','$year','$sem','$date',
-             '$period','$batch','{$_POST['subject_code']}','$status','$faculty_id','FINAL',1)
-            ON DUPLICATE KEY UPDATE
-            attendance_status=VALUES(attendance_status),
-            is_locked=1
-        ");
-    }
+$att=mysqli_fetch_assoc(mysqli_query($conn,"
+SELECT
+COUNT(*) total,
+SUM(CASE
+WHEN attendance_status='Present'
+OR attendance_status='On-Duty'
+THEN 1 ELSE 0 END) present
+FROM attendance
+WHERE student_id='$sid'
+AND course_code='$course'
+AND academic_year='$year'
+AND semester_number='$sem'
+"));
 
-    $msg = "Attendance submitted and locked.";
+$total=$att['total'] ?? 0;
+$present=$att['present'] ?? 0;
+
+$percent=$total>0?round(($present/$total)*100,2):0;
+
+
+$req=mysqli_fetch_assoc(mysqli_query($conn,"
+SELECT required_hours
+FROM semester_required_hours
+WHERE course_code='$course'
+AND academic_year='$year'
+AND semester_number='$sem'
+"));
+
+$required=$req['required_hours'] ?? 0;
+
+
+mysqli_query($conn,"
+INSERT INTO student_academic_status
+(student_id,course_code,academic_year,semester_number,
+total_hours_completed,semester_required_hours,attendance_percentage)
+VALUES
+('$sid','$course','$year','$sem',
+'$present','$required','$percent')
+ON DUPLICATE KEY UPDATE
+total_hours_completed='$present',
+semester_required_hours='$required',
+attendance_percentage='$percent'
+");
+
 }
 
-/* ================= EDIT SUBMIT ================= */
+
+
+/* =====================================================
+FINAL SUBMIT ATTENDANCE
+===================================================== */
+
+if (isset($_POST['final_submit'])) {
+
+$course  = $_POST['course_code'];
+$sem     = $_POST['semester_number'];
+$year    = $_POST['academic_year'];
+$date    = $_POST['class_date'];
+$period  = $_POST['period_number'];
+$batch   = $_POST['batch'];
+$subject = $_POST['subject_code'];
+
+$prev=$period-1;
+
+if($prev>0){
+
+$chk=mysqli_fetch_assoc(mysqli_query($conn,"
+SELECT COUNT(*) cnt
+FROM attendance
+WHERE course_code='$course'
+AND academic_year='$year'
+AND semester_number='$sem'
+AND class_date='$date'
+AND period_number='$prev'
+AND is_locked=1
+"));
+
+if($chk['cnt']==0){
+die("<p style='color:red'>Finish Period $prev first</p>");
+}
+
+}
+
+
+/* ===== SAVE ATTENDANCE ===== */
+
+foreach ($_POST['status'] as $sid=>$status){
+
+mysqli_query($conn,"
+INSERT INTO attendance
+(student_id,course_code,academic_year,semester_number,class_date,
+period_number,batch,subject_code,attendance_status,marked_by,status_stage,is_locked)
+VALUES
+('$sid','$course','$year','$sem','$date',
+'$period','$batch','$subject','$status','$faculty_id','FINAL',1)
+ON DUPLICATE KEY UPDATE
+attendance_status=VALUES(attendance_status),
+is_locked=1
+");
+
+
+/* ===== UPDATE ACADEMIC STATUS ===== */
+
+updateAcademicStatus($conn,$sid,$course,$year,$sem);
+
+}
+
+$msg="Attendance submitted and locked.";
+
+}
+
+
+
+/* =====================================================
+EDIT ATTENDANCE
+===================================================== */
+
 if (isset($_POST['edit_submit'])) {
 
-    $course  = $_POST['course_code'];
-    $sem     = $_POST['semester_number'];
-    $year    = $_POST['academic_year'];
-    $date    = $_POST['class_date'];
-    $period  = $_POST['period_number'];
-    $batch   = $_POST['batch'];
-    $subject = $_POST['subject_code'];
+$course  = $_POST['course_code'];
+$sem     = $_POST['semester_number'];
+$year    = $_POST['academic_year'];
+$date    = $_POST['class_date'];
+$period  = $_POST['period_number'];
+$batch   = $_POST['batch'];
+$subject = $_POST['subject_code'];
 
-    foreach ($_POST['status'] as $sid => $status) {
-        mysqli_query($conn, "
-            UPDATE attendance
-            SET attendance_status='$status',
-                marked_by='$faculty_id',
-                status_stage='EDITED'
-            WHERE student_id='$sid'
-            AND course_code='$course'
-            AND academic_year='$year'
-            AND semester_number='$sem'
-            AND class_date='$date'
-            AND period_number='$period'
-            AND batch='$batch'
-        ");
-        // If record doesn't exist yet, insert it
-        mysqli_query($conn, "
-            INSERT IGNORE INTO attendance
-            (student_id,course_code,academic_year,semester_number,class_date,
-             period_number,batch,subject_code,attendance_status,marked_by,status_stage,is_locked)
-            VALUES
-            ('$sid','$course','$year','$sem','$date',
-             '$period','$batch','$subject','$status','$faculty_id','EDITED',1)
-        ");
-    }
+foreach ($_POST['status'] as $sid=>$status){
 
-    $msg = "Attendance updated successfully.";
+mysqli_query($conn,"
+UPDATE attendance
+SET attendance_status='$status',
+updated_by='$faculty_id',
+updated_at=NOW()
+WHERE student_id='$sid'
+AND course_code='$course'
+AND academic_year='$year'
+AND semester_number='$sem'
+AND class_date='$date'
+AND period_number='$period'
+AND batch='$batch'
+");
+
+
+/* ===== IF RECORD NOT EXIST ===== */
+
+mysqli_query($conn,"
+INSERT IGNORE INTO attendance
+(student_id,course_code,academic_year,semester_number,class_date,
+period_number,batch,subject_code,attendance_status,marked_by,status_stage,is_locked)
+VALUES
+('$sid','$course','$year','$sem','$date',
+'$period','$batch','$subject','$status','$faculty_id','FINAL',1)
+");
+
+
+/* ===== UPDATE ACADEMIC STATUS ===== */
+
+updateAcademicStatus($conn,$sid,$course,$year,$sem);
+
+}
+
+$msg="Attendance updated successfully.";
+
 }
 ?>
 <!DOCTYPE html>
@@ -393,7 +482,7 @@ hr { margin: 20px 0; }
                             AND sb.academic_year='$year'
                             AND sb.semester_number='$sem'
                             AND ('$batch'='ALL' OR sb.batch='$batch')
-                            ORDER BY s.student_name
+                            ORDER BY s.student_id ASC
                         ");
 
                         if (mysqli_num_rows($students) == 0) {

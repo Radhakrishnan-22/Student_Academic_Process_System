@@ -143,127 +143,153 @@ body{
         <!-- MENU -->
         <ul class="menu">
 
-            <li>
-                <a href="subject_management.php" target="contentFrame">
-                    <i class="fa-solid fa-book"></i>
-                    Subject Management
-                </a>
-            </li>
+            <!-- Academic Management -->
+<li>
+    <a href="add_faculty.php" target="contentFrame">
+        <i class="fa-solid fa-user-tie"></i>
+        <span>Faculty Management</span>
+    </a>
+</li>
 
-            <li>
-                <a href="assign_and_report_subjects.php" target="contentFrame">
-                    <i class="fa-solid fa-chalkboard-user"></i>
-                    Faculty Subject Assignment
-                </a>
-            </li>
+<li>
+    <a href="subject_management.php" target="contentFrame">
+        <i class="fa-solid fa-book-open"></i>
+        <span>Subject Management</span>
+    </a>
+</li>
 
-            <li>
-                <a href="assign_and_view_student_batches.php" target="contentFrame">
-                    <i class="fa-solid fa-people-group"></i>
-                    Student Batch Management
-                </a>
-            </li>
+<li>
+    <a href="assign_and_report_subjects.php" target="contentFrame">
+        <i class="fa-solid fa-chalkboard-user"></i>
+        <span>Faculty Subject Assignment</span>
+    </a>
+</li>
 
-            <li>
-                <a href="admin_timetable.php" target="contentFrame">
-                    <i class="fa-solid fa-calendar-plus"></i>
-                    Timetable Management
-                </a>
-            </li>
+<li>
+    <a href="assign_and_view_student_batches.php" target="contentFrame">
+        <i class="fa-solid fa-users"></i>
+        <span>Student Batch Management</span>
+    </a>
+</li>
 
-            <li>
-                <a href="admin_date_timetable.php" target="contentFrame">
-                    <i class="fa-solid fa-table"></i>
-                    Date-wise Timetable
-                </a>
-            </li>
+<!-- Timetable -->
+<li>
+    <a href="admin_timetable.php" target="contentFrame">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span>Timetable Management</span>
+    </a>
+</li>
 
+<li>
+    <a href="admin_date_timetable.php" target="contentFrame">
+        <i class="fa-solid fa-table"></i>
+        <span>Date-wise Timetable</span>
+    </a>
+</li>
+
+<!-- Attendance -->
 <li>
     <a href="../attendance/admin_attendance_report.php" target="contentFrame">
         <i class="fa-solid fa-clipboard-check"></i>
-        Attendance Report
+        <span>Attendance Report</span>
     </a>
 </li>
 
 <li>
     <a href="../attendance/admin_set_required_hours.php" target="contentFrame">
         <i class="fa-solid fa-clock"></i>
-        Semester Required Hours Management
+        <span>Required Hours Management</span>
     </a>
 </li>
 
 <li>
     <a href="../attendance/admin_readmission_approval.php" target="contentFrame">
         <i class="fa-solid fa-user-gear"></i>
-        Student Promotion & Readmission Management
+        <span>Promotion & Readmission</span>
     </a>
 </li>
-            <li>
-                <a href="admin_performance_analysis.php" target="contentFrame">
-                    <i class="fa-solid fa-chart-line"></i>
-                    Academic Performance Analysis
-                </a>
-            </li>
-            
-            <li>
-                <a href="view_curricular_activities.php" target="contentFrame">
-                    <i class="fa-solid fa-award"></i>
-                    Co & Extra-Curricular Activities
-                </a>
-            </li>
 
-            <li>
-                <a href="../student_centric/admin_view_all.php" target="contentFrame">
-                    <i class="fa-solid fa-lightbulb"></i>
-                    Student Centric Learning
-                </a>
-            </li>
+<!-- Performance -->
+<li>
+    <a href="admin_performance_analysis.php" target="contentFrame">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Academic Performance</span>
+    </a>
+</li>
 
-                 <li>
-                <a href="../event/admin_faculty_create_event.php" target="contentFrame">
-                    <i class="fa-solid fa-calendar-plus"></i>
-                    College Event Creation
-                </a>
-            </li>
+<li>
+    <a href="../internal_marks/internal_conversion_rules.php" target="contentFrame">
+        <i class="fa-solid fa-sliders"></i>
+        <span>Internal Rules</span>
+    </a>
+</li>
 
-            
-                 <li>
-                <a href="../event/admin_faculty_manage_events.php" target="contentFrame">
-                    <i class="fa-solid fa-calendar-check"></i>
-                    College Event Management
-                </a>
-            </li>
+<li>
+    <a href="../internal_marks/view_internal_marks.php" target="contentFrame">
+        <i class="fa-solid fa-table-list"></i>
+        <span>Internal Marks</span>
+    </a>
+</li>
 
-            <li>
-                <a href="../new_survey/admin_create_survey.php" target="contentFrame">
-                    <i class="fa-solid fa-clipboard-list"></i>
-                    Survey Form Creation
-                </a>
-            </li>
+<!-- Activities -->
+<li>
+    <a href="view_curricular_activities.php" target="contentFrame">
+        <i class="fa-solid fa-award"></i>
+        <span>Co & Extra Activities</span>
+    </a>
+</li>
 
-            
-            <li>
-                <a href="../new_survey/admin_assign_survey.php" target="contentFrame">
-                    <i class="fa-solid fa-user-check"></i>
-                    Student Assign SurveyForm
-                </a>
-            </li>
+<li>
+    <a href="../student_centric/admin_view_all.php" target="contentFrame">
+        <i class="fa-solid fa-lightbulb"></i>
+        <span>Student Centric Learning</span>
+    </a>
+</li>
 
-            
-            <li>
-                <a href="../new_survey/admin_view_feedback.php" target="contentFrame">
-                    <i class="fa-solid fa-chart-pie"></i>
-                    Student Survey Analysis
-                </a>
-            </li>
+<!-- Events -->
+<li>
+    <a href="../event/admin_faculty_create_event.php" target="contentFrame">
+        <i class="fa-solid fa-calendar-plus"></i>
+        <span>Create Event</span>
+    </a>
+</li>
 
-            <li class="logout">
-                <a href="../logout.php">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                    Logout
-                </a>
-            </li>
+<li>
+    <a href="../event/admin_faculty_manage_events.php" target="contentFrame">
+        <i class="fa-solid fa-calendar-check"></i>
+        <span>Manage Events</span>
+    </a>
+</li>
 
+<!-- Survey -->
+<li>
+    <a href="../new_survey/admin_create_survey.php" target="contentFrame">
+        <i class="fa-solid fa-clipboard-list"></i>
+        <span>Create Survey</span>
+    </a>
+</li>
+
+<li>
+    <a href="../new_survey/admin_assign_survey.php" target="contentFrame">
+        <i class="fa-solid fa-user-check"></i>
+        <span>Assign Survey</span>
+    </a>
+</li>
+
+<li>
+    <a href="../new_survey/admin_view_feedback.php" target="contentFrame">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Survey Analysis</span>
+    </a>
+</li>
+
+<!-- Logout -->
+<li class="logout">
+    <a href="../logout.php">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Logout</span>
+    </a>
+</li>
         </ul>
     </div>
 

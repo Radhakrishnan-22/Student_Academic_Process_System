@@ -67,7 +67,6 @@ VALUES
 ('STU20241052009', 'student123', 'Student'),
 ('STU20241052010', 'student123', 'Student');
 
-
 INSERT INTO users (
     reference_id,
     password,
@@ -76,6 +75,87 @@ INSERT INTO users (
 VALUES
 ('FAC1052C07', 'faculty123', 'Faculty');
 
+CREATE TABLE academic_periods (
+    academic_year VARCHAR(9) NOT NULL,   -- 2023-2024
+    semester_number INT NOT NULL CHECK (semester_number BETWEEN 1 AND 6),         -- 1 to 6
+    study_year INT NOT NULL,              -- 1,2,3
+    semester_type ENUM('Odd','Even') NOT NULL,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+
+    PRIMARY KEY (academic_year, semester_number)
+);
+
+CREATE TABLE students (
+    student_id VARCHAR(20) PRIMARY KEY,
+    student_name VARCHAR(30) NOT NULL,
+    dob DATE NOT NULL,
+
+    mother_tongue VARCHAR(20),
+    gender ENUM('Male', 'Female'),
+    religion VARCHAR(20),
+    community VARCHAR(20),
+    caste VARCHAR(30),
+
+    aadhar_no CHAR(12) UNIQUE,
+    umis_no VARCHAR(20) UNIQUE,
+    emis_no VARCHAR(20) UNIQUE,
+
+    blood_group ENUM('A+','A-','B+','B-','O+','O-','AB+','AB-'),
+    phone VARCHAR(15),
+    email VARCHAR(30),
+    address TEXT,
+    student_photo VARCHAR(255),
+
+    course_code VARCHAR(4) NOT NULL,
+    date_of_joining DATE NOT NULL,
+    batch_year VARCHAR(9) NOT NULL,     -- 2023-2026
+    reg_no BIGINT UNIQUE NOT NULL,
+
+    current_year INT DEFAULT 1,
+    current_semester INT DEFAULT 1,
+
+    last_login DATETIME,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (course_code) REFERENCES courses(course_code)
+);
+
+CREATE TABLE faculty (
+    faculty_id VARCHAR(20) PRIMARY KEY,
+
+    first_name VARCHAR(20) NOT NULL,
+    last_name VARCHAR(20) NOT NULL,
+
+    email VARCHAR(50) UNIQUE,
+    phone VARCHAR(15),
+
+    course_code VARCHAR(4),
+    designation VARCHAR(50),
+
+    qualification VARCHAR(30),
+    specialization VARCHAR(30),
+    date_of_joining DATE,
+
+    pan_id CHAR(10) UNIQUE,
+    aadhar_id CHAR(12) UNIQUE,
+    relieving_date DATE,
+
+    resume_pdf VARCHAR(255),
+    sslc_hsc_certificate VARCHAR(255),
+    higher_degree_proof VARCHAR(255),
+
+    profile_photo VARCHAR(255),
+
+    status ENUM('active', 'inactive') DEFAULT 'active',
+    last_login DATETIME,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (course_code) REFERENCES courses(course_code)
+);
 
 CREATE TABLE subjects (
     subject_code VARCHAR(20) PRIMARY KEY,
@@ -120,37 +200,4 @@ CREATE TABLE subjects (
     FOREIGN KEY (course_code) REFERENCES courses(course_code)
 );
 
-CREATE TABLE faculty (
-    faculty_id VARCHAR(20) PRIMARY KEY,
 
-    first_name VARCHAR(20) NOT NULL,
-    last_name VARCHAR(20) NOT NULL,
-
-    email VARCHAR(50) UNIQUE,
-    phone VARCHAR(15),
-
-    course_code VARCHAR(4),
-    designation VARCHAR(50),
-
-    qualification VARCHAR(30),
-    specialization VARCHAR(30),
-    date_of_joining DATE,
-
-    pan_id CHAR(10) UNIQUE,
-    aadhar_id CHAR(12) UNIQUE,
-    relieving_date DATE,
-
-    resume_pdf VARCHAR(255),
-    sslc_hsc_certificate VARCHAR(255),
-    higher_degree_proof VARCHAR(255),
-
-    profile_photo VARCHAR(255),
-
-    status ENUM('active', 'inactive') DEFAULT 'active',
-    last_login DATETIME,
-
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-
-    FOREIGN KEY (course_code) REFERENCES courses(course_code)
-);

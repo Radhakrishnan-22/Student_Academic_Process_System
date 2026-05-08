@@ -367,3 +367,258 @@ best_of VARCHAR(20),
 
 PRIMARY KEY (course_code, academic_year, semester_number, subject_code)
 );
+
+CREATE TABLE internal_marks (
+    student_id VARCHAR(20) NOT NULL,
+    course_code VARCHAR(4) NOT NULL,
+    academic_year VARCHAR(9) NOT NULL,
+    semester_number INT NOT NULL,
+    subject_code VARCHAR(20) NOT NULL,
+
+    cat_type ENUM('CAT1','CAT2','CAT3','CAT4') NOT NULL,
+
+    cat_max_marks INT NOT NULL,
+    marks_obtained INT NOT NULL,
+
+    internal_max_marks INT NOT NULL,
+    converted_marks DECIMAL(5,2),
+
+    exam_date DATE,
+    entered_by VARCHAR(20),
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    UNIQUE KEY unique_student_cat
+    (student_id,course_code,academic_year,semester_number,subject_code,cat_type)
+);
+
+
+CREATE TABLE internal_marks (
+
+    student_id VARCHAR(20) NOT NULL,
+    course_code VARCHAR(4) NOT NULL,
+
+    academic_year VARCHAR(9) NOT NULL,     -- e.g. 2023-2024
+    semester_number INT NOT NULL
+        CHECK (semester_number BETWEEN 1 AND 6),
+
+    subject_code VARCHAR(20) NOT NULL,
+
+    cat_type ENUM('CAT1','CAT2','CAT3','CAT4') NOT NULL,
+
+    cat_max_marks INT NOT NULL,
+    marks_obtained INT NOT NULL,
+
+    internal_max_marks INT NOT NULL,
+    converted_marks DECIMAL(5,2),
+
+    /* Prevent duplicate CAT entries */
+    UNIQUE (
+        student_id,
+        course_code,
+        academic_year,
+        semester_number,
+        subject_code,
+        cat_type
+    ),
+
+    /* Foreign Keys */
+    FOREIGN KEY (student_id)
+        REFERENCES students(student_id),
+
+    FOREIGN KEY (course_code)
+        REFERENCES courses(course_code),
+
+    FOREIGN KEY (subject_code)
+        REFERENCES subjects(subject_code),
+
+    FOREIGN KEY (academic_year, semester_number)
+        REFERENCES academic_periods(academic_year, semester_number)
+); 
+
+
+CREATE TABLE subject_internal_rules (
+    course_code VARCHAR(20),
+    academic_year VARCHAR(20),
+    semester_number INT,
+    subject_code VARCHAR(20),
+    ca1_exam_mark INT,
+    ca1_convert_mark INT,
+
+ca2_exam_mark INT,
+ca2_convert_mark INT,
+
+ca3_exam_mark INT,
+ca3_convert_mark INT,
+
+ca4_exam_mark INT,
+ca4_convert_mark INT,
+
+best_of VARCHAR(20),
+
+PRIMARY KEY (course_code, academic_year, semester_number, subject_code)
+
+    FOREIGN KEY (course_code)
+        REFERENCES courses(course_code),
+
+    FOREIGN KEY (subject_code)
+        REFERENCES subjects(subject_code),
+
+    FOREIGN KEY (academic_year, semester_number)
+        REFERENCES academic_periods(academic_year, semester_number)
+);
+
+
+
+CREATE TABLE student_total_marks (
+
+    student_id VARCHAR(20) NOT NULL,
+    course_code VARCHAR(4) NOT NULL,
+
+    academic_year VARCHAR(9) NOT NULL,     -- e.g. 2023-2024
+    semester_number INT NOT NULL
+        CHECK (semester_number BETWEEN 1 AND 6),
+
+    subject_code VARCHAR(20) NOT NULL,
+
+    cat_type ENUM('CAT1','CAT2','CAT3','CAT4') NOT NULL,
+
+    cat_max_marks INT NOT NULL,
+    marks_obtained INT NOT NULL,
+
+    /* Prevent duplicate CAT entries */
+    UNIQUE (
+        student_id,
+        course_code,
+        academic_year,
+        semester_number,
+        subject_code,
+        cat_type
+    ),
+
+    /* Foreign Keys */
+    FOREIGN KEY (student_id)
+        REFERENCES students(student_id),
+
+    FOREIGN KEY (course_code)
+        REFERENCES courses(course_code),
+
+    FOREIGN KEY (subject_code)
+        REFERENCES subjects(subject_code),
+
+    FOREIGN KEY (academic_year, semester_number)
+        REFERENCES academic_periods(academic_year, semester_number)
+); 
+
+CREATE TABLE internal_conversion_rules (
+
+    course_code VARCHAR(4) NOT NULL,
+
+    academic_year VARCHAR(9) NOT NULL,
+
+    semester_number INT NOT NULL
+        CHECK (semester_number BETWEEN 1 AND 6),
+
+    subject_code VARCHAR(20) NOT NULL,
+
+    rule_type ENUM('INDIVIDUAL','BEST_OF') NOT NULL,
+
+    cat_type ENUM('CAT1','CAT2','CAT3','CAT4') DEFAULT NULL,
+
+    selected_cats SET('CAT1','CAT2','CAT3','CAT4') DEFAULT NULL,
+
+    best_of INT DEFAULT NULL,
+
+    convert_to INT NOT NULL,
+
+    /* Main rule key */
+    PRIMARY KEY (
+        course_code,
+        academic_year,
+        semester_number,
+        subject_code,
+        rule_type
+    ),
+
+    /* Prevent duplicate CAT conversion rules */
+    UNIQUE (
+        course_code,
+        academic_year,
+        semester_number,
+        subject_code,
+        cat_type
+    ),
+
+    FOREIGN KEY (course_code)
+        REFERENCES courses(course_code),
+
+    FOREIGN KEY (subject_code)
+        REFERENCES subjects(subject_code),
+
+    FOREIGN KEY (academic_year, semester_number)
+        REFERENCES academic_periods(academic_year, semester_number)
+
+);
+
+CREATE TABLE student_internal_marks (
+
+    student_id VARCHAR(20) NOT NULL,
+    course_code VARCHAR(4) NOT NULL,
+
+    academic_year VARCHAR(9) NOT NULL,
+    semester_number INT NOT NULL,
+
+    subject_code VARCHAR(20) NOT NULL,
+
+    cat1_internal INT DEFAULT NULL,
+    cat2_internal INT DEFAULT NULL,
+    cat3_internal INT DEFAULT NULL,
+    cat4_internal INT DEFAULT NULL,
+
+    total_internal INT NOT NULL,
+
+    PRIMARY KEY (
+        student_id,
+        course_code,
+        academic_year,
+        semester_number,
+        subject_code
+    ),
+
+    FOREIGN KEY (student_id)
+        REFERENCES students(student_id),
+
+    FOREIGN KEY (course_code)
+        REFERENCES courses(course_code),
+
+    FOREIGN KEY (subject_code)
+        REFERENCES subjects(subject_code),
+
+    FOREIGN KEY (academic_year, semester_number)
+        REFERENCES academic_periods(academic_year, semester_number)
+);
+
+
+INSERT INTO student_total_marks
+(student_id, course_code, academic_year, semester_number, subject_code, cat_type, cat_max_marks, marks_obtained)
+VALUES
+('STU20231052001','1052','2024-2025',4,'1052234230','CAT1',50,40),
+('STU20231052001','1052','2024-2025',4,'1052234230','CAT2',50,35),
+('STU20231052001','1052','2024-2025',4,'1052234230','CAT3',50,42),
+('STU20231052001','1052','2024-2025',4,'1052234230','CAT4',50,38);
+
+INSERT INTO student_total_marks
+(student_id, course_code, academic_year, semester_number, subject_code, cat_type, cat_max_marks, marks_obtained)
+VALUES
+('STU20231052002','1052','2024-2025',4,'1052234230','CAT1',50,45),
+('STU20231052002','1052','2024-2025',4,'1052234230','CAT2',50,39),
+('STU20231052002','1052','2024-2025',4,'1052234230','CAT3',50,41),
+('STU20231052002','1052','2024-2025',4,'1052234230','CAT4',50,37);
+
+INSERT INTO student_total_marks
+(student_id, course_code, academic_year, semester_number, subject_code, cat_type, cat_max_marks, marks_obtained)
+VALUES
+('STU20231052003','1052','2024-2025',4,'1052234230','CAT1',50,38),
+('STU20231052003','1052','2024-2025',4,'1052234230','CAT2',50,34),
+('STU20231052003','1052','2024-2025',4,'1052234230','CAT3',50,40),
+('STU20231052003','1052','2024-2025',4,'1052234230','CAT4',50,36);

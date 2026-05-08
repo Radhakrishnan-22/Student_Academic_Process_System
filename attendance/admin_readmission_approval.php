@@ -52,13 +52,13 @@ WHERE student_id='$sid'
 ");
 
 mysqli_query($conn,"
-UPDATE student_academic_status
-SET approval_status='Approved'
-WHERE student_id='$sid'
-AND academic_year='$academic_year'
-AND semester_number='$semester'
+INSERT INTO student_academic_status
+(student_id,academic_year,semester_number,approval_status)
+VALUES
+('$sid','$academic_year','$semester','Approved')
+ON DUPLICATE KEY UPDATE
+approval_status='Approved'
 ");
-
 }
 
 header("Location: admin_readmission_approval.php?view=1&course_code=$course_code&academic_year=$academic_year&semester_number=$semester");
@@ -105,14 +105,14 @@ WHERE student_id='$sid'
 ");
 
 mysqli_query($conn,"
-UPDATE student_academic_status
-SET continuation_used=1,
+INSERT INTO student_academic_status
+(student_id,academic_year,semester_number,continuation_used,approval_status)
+VALUES
+('$sid','$academic_year','$semester',1,'Approved')
+ON DUPLICATE KEY UPDATE
+continuation_used=1,
 approval_status='Approved'
-WHERE student_id='$sid'
-AND academic_year='$academic_year'
-AND semester_number='$semester'
 ");
-
 }
 
 header("Location: admin_readmission_approval.php?view=1&course_code=$course_code&academic_year=$academic_year&semester_number=$semester");
